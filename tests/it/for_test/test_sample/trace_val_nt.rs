@@ -5,7 +5,7 @@ use rand::prelude::*;
 use std::ops::Rem;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct TraceValNt<T>(TraceVal<T>);
+pub struct TraceValNt<T>(TraceVal<T>);
 
 impl<T> TraceValNt<T> {
     pub fn new(value: T) -> Self {

@@ -1,16 +1,16 @@
-pub(crate) mod deque;
-pub(crate) mod deque_pairs;
-pub(crate) mod deque_vs;
-pub(crate) mod deques;
-pub(crate) mod drains;
-pub(crate) mod iter_vs;
-pub(crate) mod iters;
+pub mod deque;
+pub mod deque_pairs;
+pub mod deque_vs;
+pub mod deques;
+pub mod drains;
+pub mod iter_vs;
+pub mod iters;
 
-pub(crate) use deque_builder::*;
-pub(crate) use drain_builder::*;
-pub(crate) use fns::*;
-pub(crate) use iter_builder::*;
-pub(crate) use trace_val_nt::*;
+pub use deque_builder::*;
+pub use drain_builder::*;
+pub use fns::*;
+pub use iter_builder::*;
+pub use trace_val_nt::*;
 
 pub const ANY_KEY: i32 = 42;
 pub const VAL: Val = 42;

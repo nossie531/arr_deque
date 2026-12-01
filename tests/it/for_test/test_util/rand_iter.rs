@@ -3,7 +3,7 @@ use rand::distr::StandardUniform;
 use rand::prelude::*;
 use std::marker::PhantomData;
 
-pub(crate) struct RandIter<T>(PhantomData<T>);
+pub struct RandIter<T>(PhantomData<T>);
 
 impl<T> RandIter<T> {
     pub fn new() -> Self {
