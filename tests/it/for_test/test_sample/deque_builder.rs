@@ -15,16 +15,17 @@ impl<const N: usize> DequeBuilder<N> {
         }
     }
 
-    pub fn with_len(mut self, value: usize) -> Self {
+    pub fn with_len(self, value: usize) -> Self {
         assert!(value <= N);
-        self.len = value;
-        self
+        Self { len: value, ..self }
     }
 
-    pub fn with_ring_start(mut self, value: usize) -> Self {
+    pub fn with_ring_start(self, value: usize) -> Self {
         assert!(value < N);
-        self.ring_start = value;
-        self
+        Self {
+            ring_start: value,
+            ..self
+        }
     }
 
     pub fn build<T>(&self) -> ArrDeque<T, N>

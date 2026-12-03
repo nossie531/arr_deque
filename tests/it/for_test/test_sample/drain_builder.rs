@@ -21,14 +21,14 @@ impl<T> DrainBuilder<T> {
         }
     }
 
-    pub fn with_deque(self, arr_deque: ts::SampleDequeGen<T>) -> Self
+    pub fn with_deque(self, value: ts::SampleDequeGen<T>) -> Self
     where
         T: Clone,
     {
-        let vec_deque = ts::MasterDequeGen::from_iter(arr_deque.iter().cloned());
+        let vec_deque = ts::MasterDequeGen::from_iter(value.iter().cloned());
         Self {
+            arr_deque: value,
             vec_deque,
-            arr_deque,
             ..self
         }
     }

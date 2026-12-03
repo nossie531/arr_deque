@@ -3,7 +3,6 @@ use drop_tracer::prelude::*;
 use rand::distr::StandardUniform;
 use rand::prelude::*;
 use std::collections::BTreeMap;
-use std::fmt::Debug;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::ops::{Mul, Rem, Sub};
 use std::{array, iter};
@@ -25,21 +24,11 @@ pub fn step_index(i: usize, len: usize, sep: usize) -> usize {
     (last_index as f32 * (i as f32 / sep as f32)) as usize
 }
 
-pub fn quantize<T>(x: T, qsize: T) -> T
+pub fn quantize<T>(x: T, step: T) -> T
 where
     T: Copy + Rem<Output = T> + Mul<Output = T> + Sub<Output = T>,
 {
-    x - x % qsize
-}
-
-pub fn iter_dbg_text<I, T>(iter: I) -> String
-where
-    I: Iterator<Item = T>,
-    T: Debug,
-{
-    let texts = iter.map(|x| format!("{x:?}"));
-    let joined = texts.collect::<Vec<_>>().join(", ");
-    format!("[{}]", joined)
+    x - x % step
 }
 
 pub fn skip_iter<I>(mut iter: I, head: usize, tail: usize) -> I

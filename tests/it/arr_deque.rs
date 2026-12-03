@@ -1098,9 +1098,15 @@ fn clone() {
 
 #[test]
 fn fmt() {
-    let target = ts::deque::normal();
-    let result = format!("{:?}", target);
-    assert_eq!(result, tu::iter_dbg_text(target.iter()));
+    for ref target in ts::deques::all() {
+        // Arrange.
+        let master = ch::master(target);
+        // Act.
+        let asis = format!("{target:?}");
+        let tobe = format!("{master:?}");
+        // Assert.
+        assert_eq!(asis, tobe);
+    }
 }
 
 #[test]
@@ -1112,8 +1118,7 @@ fn default() {
 
 #[test]
 fn drop() {
-    let targets = ts::deques::all_of::<ts::TraceValNt<ts::Val>>();
-    for target in targets {
+    for target in ts::deques::all_of::<ts::TraceValNt<ts::Val>>() {
         // Arrange.
         let master = ch::master(&target);
         let target_tracer = &DropTracer::new();

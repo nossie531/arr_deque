@@ -16,8 +16,8 @@ fn fmt() {
         let target = builder.build_target_into_iter();
         let master = builder.build_master_into_iter();
         // Act.
-        let asis = format!("{:?}", target);
-        let tobe = format!("{:?}", master);
+        let asis = format!("{target:?}");
+        let tobe = format!("{master:?}");
         // Assert.
         assert_eq!(asis, tobe);
     }

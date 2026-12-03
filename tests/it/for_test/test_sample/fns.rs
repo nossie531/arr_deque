@@ -41,8 +41,8 @@ pub fn ranges(len: usize) -> impl Iterator<Item = Range<usize>> {
 }
 
 pub fn ranges_inside(len: usize) -> impl Iterator<Item = Range<usize>> {
-    let indicies = indices_inside(len).collect::<Vec<_>>();
-    tu::cross_iter(indicies)
+    let indices = indices_inside(len).collect::<Vec<_>>();
+    tu::cross_iter(indices)
         .map(|(s, e)| s..e)
         .filter(|r| !r.is_empty())
         .chain((len == 0).then_some(0..0))
@@ -86,6 +86,6 @@ where
     .into_iter()
 }
 
-pub fn edit_ref(refr: &mut i32) {
-    *refr = refr.wrapping_add(1)
+pub fn edit_ref(x: &mut i32) {
+    *x = x.wrapping_add(1)
 }

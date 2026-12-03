@@ -18,10 +18,10 @@ impl IterBuilder {
         }
     }
 
-    pub fn with_deque(self, arr_deque: ts::SampleDeque) -> Self {
-        let vec_deque = ts::MasterDeque::from_iter(arr_deque.iter().cloned());
+    pub fn with_deque(self, value: ts::SampleDeque) -> Self {
+        let vec_deque = ts::MasterDeque::from_iter(value.iter().cloned());
         Self {
-            arr_deque,
+            arr_deque: value,
             vec_deque,
             ..self
         }

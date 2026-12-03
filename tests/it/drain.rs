@@ -7,7 +7,7 @@ use test_panic::prelude::*;
 fn fmt() {
     for ref mut builder in ts::drains::all() {
         let target = builder.build_target();
-        let result = format!("{:?}", target);
+        let result = format!("{target:?}");
         assert!(!result.is_empty())
     }
 }

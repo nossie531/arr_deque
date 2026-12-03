@@ -5,7 +5,7 @@ use arr_deque::*;
 fn fmt() {
     for ref mut builder in ts::iters::all() {
         let target = builder.build_target_iter_mut();
-        let result = format!("{:?}", target);
+        let result = format!("{target:?}");
         assert!(!result.is_empty());
     }
 }

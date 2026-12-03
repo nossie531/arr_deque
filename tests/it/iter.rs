@@ -14,7 +14,7 @@ fn clone() {
 fn fmt() {
     for builder in ts::iters::all() {
         let target = builder.build_target_iter();
-        let result = format!("{:?}", target);
+        let result = format!("{target:?}");
         assert!(!result.is_empty());
     }
 }

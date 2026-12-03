@@ -12,8 +12,8 @@ impl<T> TraceValNt<T> {
         Self(TraceVal::new(value))
     }
 
-    pub fn with_bomb(self, bomb: bool) -> Self {
-        Self(TraceVal::with_bomb(self.0, bomb))
+    pub fn with_bomb(self, value: bool) -> Self {
+        Self(TraceVal::with_bomb(self.0, value))
     }
 
     pub fn base_mut(&mut self) -> &mut TraceVal<T> {

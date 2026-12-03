@@ -7,14 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ArrDeque::capacity` with `const`
+
 ### Changed
 
 - Update dependencies.
 - Polish documentations.
-
-### Added
-
-- `ArrDeque::capacity` with `const`
 
 ## [0.5.0] - 2026-11-22
 
