@@ -154,9 +154,9 @@ checksum = "30f305bd6c9c211bdad91e842cb9a97cbd333a595331c5d2776406efedb0d121"
 
 [[package]]
 name = "rich_range"
-version = "0.5.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0b853174b7aaf5553785ee91611ef1dbf0b649e65aa08a75370cb8100092c96"
+checksum = "45d56dd66742eaa942b15b65adc8725de7396b064780e4cd195e18b7d40a9016"
 dependencies = [
  "rustdoc_copy",
 ]

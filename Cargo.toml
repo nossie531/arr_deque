@@ -10,7 +10,7 @@ keywords = ["deque"]
 categories = ["no-std", "data-structures"]
 
 [dependencies]
-rich_range = "0.5"
+rich_range = "0.6"
 subject = "0.2"
 rerun_on_panic = "0.1"
 
